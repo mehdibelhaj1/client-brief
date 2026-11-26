@@ -13,12 +13,12 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(900px 400px at 85% -10%,#2a1f55 0,transparent 60%),var(--bg);min-height:100vh;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(80px,env(safe-area-inset-bottom))}
-@media(max-width:420px){.nav .btn{flex:1}.chip{flex:1 1 auto;justify-content:center}}
-@media(min-width:700px){.wrap{padding-top:48px}h1{font-size:1.8rem}.card{padding:26px}}
-h1{font-size:1.4rem;margin:8px 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+h1{font-size:1.4rem;margin:8px 0 4px}h2{font-size:1.1rem;margin:0 0 8px}h3{font-size:1rem;margin:0 0 4px}
 .sub{color:var(--mut);margin:0 0 14px;font-size:.93rem}
 .bar{display:flex;gap:6px;margin:14px 0}.bar i{flex:1;height:5px;border-radius:4px;background:var(--line)}.bar i.on{background:linear-gradient(90deg,var(--acc),var(--acc2))}
-.card{box-shadow:0 10px 40px -20px #000;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 10px 40px -20px #000}
+.prod{background:#11151d;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.prod .top{display:flex;justify-content:space-between;align-items:center}
 label.f{display:block;margin:14px 0 4px;font-weight:600;font-size:.95rem}
 .hint{color:var(--mut);font-size:.82rem;font-weight:400}
 input[type=text],input[type=tel],input[type=date],textarea{width:100%;background:#0f1218;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;color-scheme:dark;min-height:46px}
@@ -28,29 +28,33 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 .chip{border:1px solid var(--line);background:#0f1218;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;padding:8px 16px;cursor:pointer;user-select:none;font-size:.92rem}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn{border:0;border-radius:12px;min-height:48px;padding:13px 24px;box-shadow:0 6px 20px -8px #7c5cff;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);box-shadow:none}
 .btn.wa{background:#25d366;color:#06240f;display:inline-block;text-decoration:none}
+.btn.add{width:100%;background:transparent;border:2px dashed var(--acc);color:var(--acc2);box-shadow:none}
 .btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 .box{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.92rem;background:#11151d;border:1px dashed var(--line)}
 .box.warn{border-color:#8a6d1f;background:#1b1810}.box.ok{border-color:#1f7a63;background:#0f1b18}
 .err{color:var(--bad);font-size:.85rem;margin-top:4px;display:none}
 .bad .err,.err.show{display:block}.bad input,.bad textarea,.bad .up{border-color:var(--bad)}
-.hide{display:none}
+.hide{display:none!important}
 .hp{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.up{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;color:var(--mut);font-size:.92rem}
+.up{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;color:var(--mut);font-size:.92rem;word-break:break-all}
 .up.has{border-style:solid;border-color:#1f7a63;color:var(--txt)}
-.up img{max-width:100%;max-height:200px;border-radius:10px;display:block;margin:8px auto 0}
+.up.off{opacity:.4;pointer-events:none}
+.up img{max-width:100%;max-height:160px;border-radius:10px;display:block;margin:8px auto 0}
 .or{text-align:center;color:var(--mut);font-size:.82rem;margin:8px 0 0}
 .rule{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:.95rem}.rule input{margin-top:6px;width:18px;height:18px;accent-color:var(--acc)}
-.rm{background:none;border:0;color:var(--bad);cursor:pointer;font:inherit;padding:4px}
+.rm{background:none;border:0;color:var(--bad);cursor:pointer;font:inherit;padding:6px;min-height:40px}
+@media(max-width:420px){.nav .btn{flex:1}.chip{flex:1 1 auto;justify-content:center}}
+@media(min-width:700px){.wrap{padding-top:48px}h1{font-size:1.8rem}.card{padding:26px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Brief ديال الباكاجينغ</h1>
 <p class="sub">عمّر هاد الفورم، بلا إيميل. كل جواب كيتسجل بالتاريخ والساعة.</p>
-<div class="bar" id="bar"><i></i><i></i></div>
+<div class="bar" id="bar"><i></i><i></i><i></i></div>
 <form id="form" novalidate onsubmit="return false">
 <input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -60,22 +64,26 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 <div id="f_name"><input type="text" id="name" autocomplete="name"><div class="err">كتب الاسم.</div></div>
 <label class="f">نمرة WhatsApp</label>
 <div id="f_phone"><input type="tel" id="phone" inputmode="tel" placeholder="06XXXXXXXX"><div class="err">كتب نمرة صحيحة.</div></div>
-<label class="f">اسم المنتج</label>
-<div id="f_product"><input type="text" id="product"><div class="err">كتب اسم المنتج.</div></div>
 <label class="f">النوع</label>
 <div id="f_type"><div class="chips" id="typeChips"></div><div class="err">اختار النوع.</div></div>
-<label class="f">رقم ONSSA <span class="hint">(إيلا ما عندكش كتب: ما عنديش)</span></label>
-<div id="f_onssa"><input type="text" id="onssa"><div class="err">كتب الرقم.</div></div>
-<label class="f">النصوص اللي خاصها تكون فالباكاجينغ</label>
-<div id="f_texts"><textarea id="texts" placeholder="المكونات، الوزن، تاريخ الصلاحية، العنوان، الهاتف..."></textarea><div class="err">كتب النصوص.</div></div>
 <label class="f">تاريخ التسليم المطلوب</label>
 <div id="f_date"><input type="date" id="date"><div class="err">اختار التاريخ.</div></div>
-<label class="f">QR code ولا باركود <span class="hint">(الرابط أو الرقم، اختياري)</span></label>
-<input type="text" id="code">
+<label class="f">اللوغو <span class="hint">(PNG / JPG / PDF / AI / SVG)</span></label>
+<div id="f_logo">
+<div class="up" id="logoBox">اضغط باش تختار اللوغو</div><input type="file" id="logoFile" accept="image/*,.pdf,.ai,.svg" class="hide">
+<div class="rule"><input type="checkbox" id="noLogo"><label for="noLogo">ما عنديش لوغو</label></div>
+<div class="err" id="logoErr">ارفع اللوغو ولا حط علامة "ما عنديش لوغو".</div></div>
 </section>
 
 <section class="card step hide" data-step="1">
-<h2>2. المرجع والمقاس</h2>
+<h2 id="prodTitle">2. المنتوج</h2>
+<p class="sub" id="prodSub"></p>
+<div id="prods"></div>
+<button type="button" class="btn add hide" id="addProd">+ زيد منتوج آخر</button>
+</section>
+
+<section class="card step hide" data-step="2">
+<h2>3. المرجع والتأكيد</h2>
 <div class="box warn">صورة AI أو mockup هي <b>إلهام فقط</b>، ماشي تصميم جاهز للطباعة. التصميم كيتبنى بالمقاسات والألوان والنصوص الصحيحة، وكيشبه المرجع فالروح، ماشي نسخة منو.</div>
 <label class="f">صورة مرجع <span class="hint">(ولا الألوان بالكلمات تحت)</span></label>
 <div id="f_ref">
@@ -83,12 +91,6 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 <div class="or">ولا</div>
 <input type="text" id="colors" placeholder="الألوان بالكلمات ولا Pantone، مثال: أخضر داكن + ذهبي، Pantone 7421 C">
 <div class="err">ارفع صورة مرجع أو كتب الألوان.</div></div>
-<label class="f">المقاس <span class="hint">(ارفع ملف PDF أو AI أو صورة، ولا كتبو)</span></label>
-<div id="f_dims">
-<div class="up" id="dimBox">اضغط باش تختار ملف (PDF / AI / صورة، حتى <span id="maxMb"></span> MB)</div><input type="file" id="dimFile" accept=".pdf,.ai,image/*" class="hide">
-<div class="or">ولا</div>
-<input type="text" id="dims" placeholder="الطول × العرض × العمق بالمم">
-<div class="err" id="dimErr">ارفع ملف أو كتب المقاس.</div></div>
 <div class="rule"><input type="checkbox" id="lock"><label for="lock">كنأكد أن المرجع والألوان مقفولين. أي تغيير من بعد كيتحسب طلب جديد.</label></div>
 <div class="err" id="lockErr">خاصك تأكد.</div>
 <div class="err" id="sendErr"></div>
@@ -101,90 +103,162 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 <script>
 /* ===== إعدادات ===== */
 const CONFIG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbznsjUT1tTG7GWzw84GzRV6L6C4F30ArqrWXRlqSSQtTxDuJRLRlkg45c3C2kzj53sQ/exec", // رابط Web app من Apps Script
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx_zXfaOgMkLI5jZDU3qYEZt03J3-_D-M1nDoio9zQ_ZUeW2GH4QeNc8cZExnjZ6pRZ/exec", // رابط Web app من Apps Script
   WHATSAPP_NUMBER: "212617101101",                  // بلا + وبلا فراغات
-  MAX_FILE_MB: 8,                                   // أقصى حجم لملف PDF/AI. خاصو يوافق MAX_FILE_MB فـ Code.gs
-  TYPES: ["نسخة أولى فقط","كوليكسيون (عدة منتجات)","براندينغ كامل"]
+  MAX_FILE_MB: 8,        // أقصى حجم لكل ملف (PDF/AI/لوغو). خاصو يوافق MAX_FILE_MB فـ Code.gs
+  MAX_TOTAL_MB: 20,      // أقصى مجموع الملفات فالطلب كامل
+  MAX_PRODUCTS: 10,
+  TYPES: [
+    {t:"نسخة أولى فقط",multi:false},
+    {t:"كوليكسيون (عدة منتجات)",multi:true},
+    {t:"براندينغ كامل",multi:true}
+  ]
 };
 const $=s=>document.querySelector(s);
-const state={type:"",ref:null,dim:null,step:0};
-$("#maxMb").textContent=CONFIG.MAX_FILE_MB;
+const state={type:null,logo:null,ref:null,products:[],step:0};
 const bar=$("#bar");
-CONFIG.TYPES.forEach(t=>{const c=document.createElement("div");c.className="chip";c.textContent=t;
- c.onclick=()=>{state.type=t;[...$("#typeChips").children].forEach(x=>x.classList.remove("on"));c.classList.add("on");$("#f_type").classList.remove("bad")};$("#typeChips").appendChild(c)});
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function mk(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(file)})}
-function compress(file){return new Promise((res,rej)=>{
-  const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
-   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.8))};
-  img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+function loadImg(file){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u})}
+async function shrink(file,side){const img=await loadImg(file);const k=Math.min(1,side/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",0.82)}
 function safeName(n){return (n||"file").replace(/[^\w.\-]+/g,"_").slice(0,60)}
-
-function setupUpload(boxId,fileId,key,idleText,allowDoc){
-  const box=$(boxId),inp=$(fileId);box.onclick=e=>{if(e.target.closest(".rm"))return;inp.click()};
-  const reset=()=>{state[key]=null;inp.value="";box.classList.remove("has");box.innerHTML=idleText};
-  inp.onchange=async()=>{
-    const f=inp.files[0];if(!f)return;
-    try{
-      const isImg=/^image\//.test(f.type);
-      let obj;
-      if(isImg){const d=await compress(f);obj={name:safeName(f.name).replace(/\.\w+$/,"")+".jpg",mime:"image/jpeg",data:d.split(",")[1],preview:d}}
-      else if(allowDoc&&/\.(pdf|ai)$/i.test(f.name)){
-        if(f.size>CONFIG.MAX_FILE_MB*1048576){reset();const m=$("#dimErr");m.textContent="الملف كبير ("+(f.size/1048576).toFixed(1)+" MB). الحد "+CONFIG.MAX_FILE_MB+" MB. كتب المقاس أو صيفط الملف فWhatsApp.";m.classList.add("show");return}
-        obj={name:safeName(f.name),mime:/\.pdf$/i.test(f.name)?"application/pdf":"application/illustrator",data:await toB64(f)};
-      }else{reset();return}
-      state[key]=obj;box.classList.add("has");
-      box.innerHTML=esc(obj.name)+(obj.preview?`<img src="${obj.preview}" alt="">`:"")+` <button type="button" class="rm">حيّد</button>`;
-      box.querySelector(".rm").onclick=ev=>{ev.stopPropagation();reset()};
-      box.parentElement.classList.remove("bad");$("#dimErr").classList.remove("show");
-    }catch(e){reset()}
-  };
+function fileKind(f){
+  if(/^image\/(png)$/.test(f.type))return "png";
+  if(/^image\/svg/.test(f.type)||/\.svg$/i.test(f.name))return "svg";
+  if(/^image\//.test(f.type))return "img";
+  if(/\.pdf$/i.test(f.name)||f.type==="application/pdf")return "pdf";
+  if(/\.ai$/i.test(f.name))return "ai";
+  return "";
 }
-setupUpload("#refBox","#refFile","ref","اضغط باش تختار صورة",false);
-setupUpload("#dimBox","#dimFile","dim",'اضغط باش تختار ملف (PDF / AI / صورة، حتى '+CONFIG.MAX_FILE_MB+' MB)',true);
+
+/* رافع ملفات عام. opts.docs = يقبل PDF/AI/SVG. onChange(obj|null) */
+function uploader(box,input,idle,opts,onChange,errEl){
+  const reset=()=>{input.value="";box.classList.remove("has");box.innerHTML=idle;onChange(null)};
+  box.onclick=e=>{if(e.target.closest(".rm"))return;input.click()};
+  input.onchange=async()=>{
+    const f=input.files[0];if(!f)return;if(errEl)errEl.classList.remove("show");
+    const fail=m=>{reset();if(errEl){errEl.textContent=m;errEl.classList.add("show")}};
+    try{
+      const k=fileKind(f);let o;
+      if(!k)return fail("هاد النوع ديال الملف ما مقبولش.");
+      if((k==="pdf"||k==="ai"||k==="svg")&&!opts.docs)return fail("ارفع صورة فقط.");
+      if(k==="pdf"||k==="ai"||k==="svg"){
+        if(f.size>CONFIG.MAX_FILE_MB*1048576)return fail("الملف كبير ("+(f.size/1048576).toFixed(1)+" MB). الحد "+CONFIG.MAX_FILE_MB+" MB. صيفطو فWhatsApp.");
+        o={name:safeName(f.name),mime:k==="pdf"?"application/pdf":k==="svg"?"image/svg+xml":"application/illustrator",data:await toB64(f)};
+      }else if(k==="png"&&opts.keepPng&&f.size<=2*1048576){
+        o={name:safeName(f.name),mime:"image/png",data:await toB64(f),preview:URL.createObjectURL(f)};
+      }else{
+        const d=await shrink(f,opts.side||1280);o={name:safeName(f.name).replace(/\.\w+$/,"")+".jpg",mime:"image/jpeg",data:d.split(",")[1],preview:d};
+      }
+      box.classList.add("has");
+      box.innerHTML=esc(o.name)+(o.preview?`<img src="${o.preview}" alt="">`:"")+` <button type="button" class="rm">حيّد</button>`;
+      box.querySelector(".rm").onclick=ev=>{ev.stopPropagation();reset()};
+      onChange(o);
+    }catch(e){fail("ما قدرناش نقراو الملف. جرب وحدة أخرى.")}
+  };
+  return reset;
+}
+
+/* النوع */
+CONFIG.TYPES.forEach(ty=>{const c=mk("div","chip",esc(ty.t));
+  c.onclick=()=>{
+    if(!ty.multi&&state.products.length>1&&!confirm("غادي يبقى غير المنتوج الأول. كمل؟"))return;
+    state.type=ty;[...$("#typeChips").children].forEach(x=>x.classList.remove("on"));c.classList.add("on");$("#f_type").classList.remove("bad");
+    if(!ty.multi)state.products=state.products.slice(0,1);
+  };$("#typeChips").appendChild(c)});
+
+/* اللوغو */
+const resetLogo=uploader($("#logoBox"),$("#logoFile"),"اضغط باش تختار اللوغو",{docs:true,keepPng:true,side:1600},o=>{state.logo=o;if(o)$("#f_logo").classList.remove("bad")},$("#logoErr"));
+$("#noLogo").onchange=e=>{const on=e.target.checked;$("#logoBox").classList.toggle("off",on);if(on){resetLogo();$("#f_logo").classList.remove("bad")}};
+/* المرجع */
+uploader($("#refBox"),$("#refFile"),"اضغط باش تختار صورة",{docs:false,side:1280},o=>{state.ref=o;if(o)$("#f_ref").classList.remove("bad")});
+
+/* المنتوجات */
+function newProd(){return {name:"",onssa:"",texts:"",code:"",dims:"",file:null}}
+function renderProds(){
+  const w=$("#prods");w.innerHTML="";const multi=state.type&&state.type.multi;
+  $("#prodTitle").textContent=multi?"2. المنتوجات":"2. المنتوج";
+  $("#prodSub").textContent=multi?"عمّر معلومات كل منتوج بوحدو. زيد منتوج آخر إيلا كاين.":"";
+  state.products.forEach((p,i)=>{
+    const d=mk("div","prod");d.dataset.i=i;
+    d.innerHTML=`<div class="top"><h3>${multi?"منتوج "+(i+1):"معلومات المنتوج"}</h3>${multi&&state.products.length>1?'<button type="button" class="rm">حيّد المنتوج</button>':""}</div>
+    <label class="f">اسم المنتوج</label><div data-f="name"><input type="text" data-k="name" value="${esc(p.name)}"><div class="err">كتب اسم المنتوج.</div></div>
+    <label class="f">رقم ONSSA <span class="hint">(إيلا ما عندكش كتب: ما عنديش)</span></label><div data-f="onssa"><input type="text" data-k="onssa" value="${esc(p.onssa)}"><div class="err">كتب الرقم.</div></div>
+    <label class="f">النصوص اللي خاصها تكون فالباكاجينغ</label><div data-f="texts"><textarea data-k="texts" placeholder="المكونات، الوزن، تاريخ الصلاحية، العنوان، الهاتف...">${esc(p.texts)}</textarea><div class="err">كتب النصوص.</div></div>
+    <label class="f">QR code ولا باركود <span class="hint">(الرابط أو الرقم، اختياري)</span></label><input type="text" data-k="code" value="${esc(p.code)}">
+    <label class="f">المقاس <span class="hint">(ارفع PDF أو AI أو صورة، ولا كتبو)</span></label>
+    <div data-f="dims"><div class="up" data-up>اضغط باش تختار ملف (PDF / AI / صورة، حتى ${CONFIG.MAX_FILE_MB} MB)</div><input type="file" class="hide" accept=".pdf,.ai,image/*">
+    <div class="or">ولا</div><input type="text" data-k="dims" placeholder="الطول × العرض × العمق بالمم" value="${esc(p.dims)}"><div class="err" data-ferr>ارفع ملف أو كتب المقاس.</div></div>`;
+    d.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{p[el.dataset.k]=el.value.trim();const f=el.closest("[data-f]");if(f)f.classList.remove("bad")}));
+    const box=d.querySelector("[data-up]"),inp=d.querySelector("input[type=file]"),fe=d.querySelector("[data-ferr]");
+    const idle=box.innerHTML;
+    const rs=uploader(box,inp,idle,{docs:true,side:1600},o=>{p.file=o;if(o)box.closest("[data-f]").classList.remove("bad")},fe);
+    if(p.file){box.classList.add("has");box.innerHTML=esc(p.file.name)+(p.file.preview?`<img src="${p.file.preview}" alt="">`:"")+` <button type="button" class="rm">حيّد</button>`;box.querySelector(".rm").onclick=ev=>{ev.stopPropagation();rs()}}
+    const rm=d.querySelector(".top .rm");if(rm)rm.onclick=()=>{state.products.splice(i,1);renderProds()};
+    w.appendChild(d);
+  });
+  $("#addProd").classList.toggle("hide",!(multi&&state.products.length<CONFIG.MAX_PRODUCTS));
+}
+$("#addProd").onclick=()=>{state.products.push(newProd());renderProds();const c=$("#prods").lastElementChild;if(c)c.scrollIntoView({behavior:"smooth",block:"start"})};
 
 const v=id=>($("#"+id).value||"").trim();
 function validate(n){let ok=true;const bad=id=>{$("#"+id).classList.add("bad");ok=false};
  if(n===0){
   if(v("name").length<2)bad("f_name");
   if(!/^\+?[0-9 ]{9,15}$/.test(v("phone").replace(/[-.]/g,"")))bad("f_phone");
-  if(v("product").length<1)bad("f_product");
   if(!state.type)bad("f_type");
-  if(v("onssa").length<1)bad("f_onssa");
-  if(v("texts").length<3)bad("f_texts");
   if(!v("date"))bad("f_date");
+  if(!state.logo&&!$("#noLogo").checked){bad("f_logo");$("#logoErr").textContent='ارفع اللوغو ولا حط علامة "ما عنديش لوغو".';$("#logoErr").classList.add("show")}
+ }else if(n===1){
+  document.querySelectorAll(".prod").forEach(d=>{const p=state.products[+d.dataset.i];
+   const b=f=>{d.querySelector(`[data-f=${f}]`).classList.add("bad");ok=false};
+   if(!p.name)b("name");if(!p.onssa)b("onssa");if(p.texts.length<3)b("texts");
+   if(!p.file&&!p.dims){b("dims");const e=d.querySelector("[data-ferr]");e.textContent="ارفع ملف أو كتب المقاس.";}
+  });
  }else{
   if(!state.ref&&v("colors").length<2)bad("f_ref");
-  if(!state.dim&&v("dims").length<2){bad("f_dims");$("#dimErr").textContent="ارفع ملف أو كتب المقاس.";$("#dimErr").classList.add("show")}
   if(!$("#lock").checked){$("#lockErr").classList.add("show");ok=false}else $("#lockErr").classList.remove("show");
  }
  return ok}
-document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input",()=>{const p=e.closest(".bad");if(p)p.classList.remove("bad")}));
+document.querySelectorAll("#form input,#form textarea").forEach(e=>e.addEventListener("input",()=>{const p=e.closest(".bad");if(p)p.classList.remove("bad")}));
 function show(n){state.step=n;document.querySelectorAll(".step").forEach(s=>s.classList.toggle("hide",+s.dataset.step!==n));
  [...bar.children].forEach((b,i)=>b.classList.toggle("on",i<=n));
- $("#back").style.visibility=n===0?"hidden":"visible";$("#next").textContent=n===1?"صيفط":"التالي";window.scrollTo({top:0,behavior:"smooth"})}
+ $("#back").style.visibility=n===0?"hidden":"visible";$("#next").textContent=n===2?"صيفط":"التالي";
+ if(n===1){if(!state.products.length)state.products.push(newProd());renderProds()}
+ window.scrollTo({top:0,behavior:"smooth"})}
+
 function mkref(){const d=new Date(),p=n=>String(n).padStart(2,"0");return "BR-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+function moroccoNow(){
+  try{const f=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+   const p={};f.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return {date:`${p.year}-${p.month}-${p.day}`,time:`${p.hour}:${p.minute}:${p.second}`}}catch(e){return null}
+}
+function totalBytes(c){let n=0;const add=o=>{if(o&&o.data)n+=o.data.length*3/4};add(c.logo);add(c.refImage);c.products.forEach(p=>add(p.file));return n}
 async function send(){
   if($("#hp").value)return;
   const b=$("#next");b.disabled=true;b.textContent="كنصيفط...";$("#sendErr").classList.remove("show");
-  const strip=o=>o?{name:o.name,mime:o.mime,data:o.data}:null;
-  const c={ref:mkref(),name:v("name"),phone:v("phone"),product:v("product"),type:state.type,onssa:v("onssa"),texts:v("texts"),deliveryDate:v("date"),code:v("code"),
-    colors:v("colors"),dims:v("dims"),refImage:strip(state.ref),dimFile:strip(state.dim),accepted:"المرجع والألوان مقفولين، التغيير = طلب جديد"};
+  const st=o=>o?{name:o.name,mime:o.mime,data:o.data}:null;
+  const c={ref:mkref(),clientTime:moroccoNow(),name:v("name"),phone:v("phone"),type:state.type.t,deliveryDate:v("date"),
+    logo:st(state.logo),noLogo:$("#noLogo").checked,colors:v("colors"),refImage:st(state.ref),
+    products:state.products.map(p=>({name:p.name,onssa:p.onssa,texts:p.texts,code:p.code,dims:p.dims,file:st(p.file)})),
+    accepted:"المرجع والألوان مقفولين، التغيير = طلب جديد"};
   try{
     if(CONFIG.SCRIPT_URL.indexOf("PASTE_")===0)throw new Error("config");
+    if(totalBytes(c)>CONFIG.MAX_TOTAL_MB*1048576)throw new Error("big");
     await fetch(CONFIG.SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(c)});
     $("#refOut").textContent=c.ref;
-    const msg=`السلام، أنا ${c.name}. صيفطت الـ brief ديال "${c.product}" (${c.type}) ورقم المرجع ${c.ref}. كنأكد أن المرجع والألوان مقفولين وأي تغيير من بعد كيتحسب طلب جديد.`;
+    const names=c.products.map(p=>p.name).join("، ");
+    const msg=`السلام، أنا ${c.name}. صيفطت الـ brief ديال "${names}" (${c.type}) ورقم المرجع ${c.ref}. كنأكد أن المرجع والألوان مقفولين وأي تغيير من بعد كيتحسب طلب جديد.`;
     $("#waBtn").href="https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
     $("#after").classList.remove("hide");$("#nav").classList.add("hide");
   }catch(e){
-    const m=$("#sendErr");m.textContent=e.message==="config"?"الصفحة ما مربوطة بعد بـ Google Sheets. صاحب الصفحة خاصو يحط رابط Apps Script.":"وقع مشكل فالإرسال. جرب مرة أخرى.";m.classList.add("show");b.disabled=false;b.textContent="صيفط";
+    const m=$("#sendErr");m.textContent=e.message==="config"?"الصفحة ما مربوطة بعد بـ Google Sheets. صاحب الصفحة خاصو يحط رابط Apps Script.":e.message==="big"?"الملفات كبار بزاف ("+CONFIG.MAX_TOTAL_MB+" MB الحد). حيّد شي ملف وصيفطو فWhatsApp.":"وقع مشكل فالإرسال. جرب مرة أخرى.";m.classList.add("show");b.disabled=false;b.textContent="صيفط";
   }
 }
-$("#next").onclick=()=>{if(!validate(state.step))return;state.step===1?send():show(1)};
-$("#back").onclick=()=>show(0);
+$("#next").onclick=()=>{if(!validate(state.step))return;state.step===2?send():show(state.step+1)};
+$("#back").onclick=()=>show(state.step-1);
 show(0);
 </script>
 </body>
