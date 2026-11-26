@@ -240,7 +240,7 @@ async function send(){
   if($("#hp").value)return;
   const b=$("#next");b.disabled=true;b.textContent="كنصيفط...";$("#sendErr").classList.remove("show");
   const st=o=>o?{name:o.name,mime:o.mime,data:o.data}:null;
-  const c={ref:mkref(),clientTime:moroccoNow(),name:v("name"),phone:v("phone"),type:state.type.t,deliveryDate:v("date"),
+  const c={ref:mkref(),name:v("name"),phone:v("phone"),type:state.type.t,deliveryDate:v("date"),
     logo:st(state.logo),noLogo:$("#noLogo").checked,colors:v("colors"),refImage:st(state.ref),
     products:state.products.map(p=>({name:p.name,onssa:p.onssa,texts:p.texts,code:p.code,dims:p.dims,file:st(p.file)})),
     accepted:"المرجع والألوان مقفولين، التغيير = طلب جديد"};
